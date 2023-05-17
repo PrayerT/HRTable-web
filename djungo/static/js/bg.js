@@ -1,4 +1,4 @@
-window.onload = function() {
+document.addEventListener("DOMContentLoaded", function() {
     // 创建背景元素
     var bgDiv = document.createElement('div');
     bgDiv.id = 'bg-div';
@@ -38,19 +38,23 @@ window.onload = function() {
     maskDiv.style.bottom = '0'; 
     maskDiv.style.left = '0'; 
     maskDiv.style.backgroundColor = 'rgba(255, 255, 255, 0.3)'; // 确保遮罩有一定的透明度
-    maskDiv.style.webkitBackdropFilter = 'blur(3px)'; // 在Safari中使用 -webkit- 前缀
+    maskDiv.style.backdropFilter = 'blur(3px)'; // Standard syntax
+    maskDiv.style.webkitBackdropFilter = 'blur(3px)'; // Safari 9+ 
     bgDiv.appendChild(maskDiv);
 
-    var usernameInput = document.getElementById('inputUsername');
-    var passwordInput = document.getElementById('inputPassword');
+
+    var usernameInput = document.getElementById('login-username');
+    var passwordInput = document.getElementById('login-password');    
   
     // 限制用户名和密码输入框只能输入英文字符
     usernameInput.addEventListener('input', function() {
       this.value = this.value.replace(/[^a-zA-Z]/g, '');
     });
+    
     passwordInput.addEventListener('input', function() {
-      this.value = this.value.replace(/[^a-zA-Z]/g, '');
+        this.value = this.value.replace(/[^a-zA-Z]/g, '');
     });
+  
 
-  };
+  });
   
